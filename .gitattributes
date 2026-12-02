@@ -1,0 +1,2 @@
+public_html/assets/*.mp4 filter=lfs diff=lfs merge=lfs -text
+public_html/assets/*.webm filter=lfs diff=lfs merge=lfs -text
