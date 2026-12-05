@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Product sources | Kingsman Communications</title>
+  <link rel="stylesheet" href="Css/kingscomm.css">
+</head>
+<body>
+  <div class="announcement">Official product references · Kingsman Communications</div>
+  <header class="site-header">
+    <nav class="main-nav shell">
+      <a class="brand" href="index.html"><span class="brand-mark">K</span><span>KINGSMAN</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#services">Services</a>
+        <a href="faq.html">FAQ</a><a href="sources.html">Sources</a>
+        <a href="login.html">Account</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle light and dark mode">☼</button>
+        <button class="cart-button" data-open-cart>Cart <b class="cart-count">0</b></button>
+      </div>
+    </nav>
+  </header>
+  <main class="shell page-content sources-page">
+    <div class="page-utility-inline"><a class="text-link" href="index.html">← Home</a></div>
+    <div class="sources-heading">
+      <p class="eyebrow">Catalogue references</p>
+      <h1>Every product source<br><span>in one place.</span></h1>
+      <p>Browse the official brand references behind the Kingsman catalogue. Product cards use these links for specifications, compatibility and manufacturer details.</p>
+    </div>
+    <div class="sources-toolbar">
+      <label class="source-search">Search sources<input id="source-search" type="search" placeholder="Search products or brands" aria-label="Search product sources"></label>
+      <div class="source-filters" id="source-filters" aria-label="Filter sources"></div>
+    </div>
+    <div id="source-grid" class="source-grid"></div>
+    <p id="source-empty" class="empty-state" hidden>No matching product sources.</p>
+  </main>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true"><div class="cart-header"><h2>Your cart</h2><button data-close-cart aria-label="Close cart">×</button></div><div id="cart-items" class="cart-items"></div><div class="cart-footer"><div><span>Total</span><strong id="cart-total">₦0</strong></div><a class="button button-red" href="login.html">Checkout / sign in</a></div></aside>
+  <div class="drawer-backdrop" data-close-cart></div>
+  <script src="js/products.js?v=20261206"></script>
+  <script src="js/sources.js?v=20261206"></script>
+  <script src="js/app.js?v=20261206"></script>
+</body>
+</html>
