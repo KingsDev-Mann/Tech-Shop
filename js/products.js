@@ -35,3 +35,29 @@ window.KINGSMAN_PRODUCTS = [
   {id:'tablet-stand', name:'Tablet & Phone Stand', category:'accessories', price:22000, image:'public_html/assets/Mobile-accessories.jpg', description:'A clean desk setup for video, work and charging.'},
   {id:'screen-protector', name:'Tempered Glass Screen Protector', category:'accessories', price:12000, image:'public_html/assets/scrollable.png', description:'Low-profile everyday protection for your display.'}
 ];
+
+// Live web photography with a local fallback. The fallback keeps the catalogue usable
+// when a third-party image host is slow or unavailable.
+(function(products){
+  const sourceByBrand={
+    apple:'https://www.apple.com/shop/buy-mac',
+    galaxy:'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/',
+    samsung:'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/',
+    google:'https://store.google.com/product/pixel_9_pro',
+    surface:'https://www.microsoft.com/en-us/surface/devices/surface-pen',
+    oneplus:'https://www.oneplus.com/',
+    tecno:'https://www.tecno-mobile.com/',
+    audio:'https://www.sony.com/headphones',
+    accessories:'https://www.apple.com/shop/accessories/all'
+  };
+  const queryByCategory={
+    smartphones:'smartphone,technology', computers:'laptop,computer', audio:'headphones,audio',
+    wearables:'smartwatch,watch', charging:'usb,charger,technology', stylus:'stylus,tablet', accessories:'tech,accessories'
+  };
+  window.KINGSMAN_PRODUCTS=products.map((p,index)=>{
+    const key=p.name.toLowerCase();
+    const brand=Object.keys(sourceByBrand).find(x=>key.includes(x));
+    const sourceUrl=sourceByBrand[brand]||sourceByBrand[p.category]||'https://www.apple.com/shop/accessories/all';
+    return {...p, sourceUrl, remoteImage:`https://loremflickr.com/900/700/${queryByCategory[p.category]}?lock=${120+index}`};
+  });
+})(window.KINGSMAN_PRODUCTS);
