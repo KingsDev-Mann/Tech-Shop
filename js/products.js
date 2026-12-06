@@ -48,6 +48,11 @@ window.KINGSMAN_PRODUCTS = [
 // when a third-party image host is slow or unavailable.
 (function(products){
   const sourceByBrand={
+    iphone:'https://www.apple.com/iphone/',
+    ipad:'https://www.apple.com/ipad/',
+    'apple watch':'https://www.apple.com/watch/',
+    'apple pencil':'https://www.apple.com/apple-pencil/',
+    lg:'https://www.lg.com/us/mobile-phones',
     apple:'https://www.apple.com/shop/buy-mac',
     galaxy:'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/',
     samsung:'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/',
