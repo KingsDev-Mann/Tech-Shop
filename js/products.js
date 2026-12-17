@@ -68,11 +68,21 @@ window.KINGSMAN_PRODUCTS = [
     smartphones:'smartphone,technology', computers:'laptop,computer', audio:'headphones,audio',
     wearables:'smartwatch,watch', charging:'usb,charger,technology', stylus:'stylus,tablet', accessories:'tech,accessories'
   };
+  // Real web photography with local fallbacks for resilient storefront loading.
+  const liveImages={
+    smartphones:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85',
+    computers:'https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=1200&q=85',
+    audio:'public_html/assets/real-headphones.jpg',
+    wearables:'public_html/assets/real-watch.jpg',
+    charging:'https://images.unsplash.com/photo-1564286026507-03875c383229?auto=format&fit=crop&w=1200&q=85',
+    stylus:'public_html/assets/real-tablet-stylus.jpg',
+    accessories:'https://images.unsplash.com/photo-1564286026507-03875c383229?auto=format&fit=crop&w=1200&q=85'
+  };
   window.KINGSMAN_PRODUCTS=products.map((p,index)=>{
     const key=p.name.toLowerCase();
     const brand=Object.keys(sourceByBrand).find(x=>key.includes(x));
     const sourceUrl=sourceByBrand[brand]||sourceByCategory[p.category]||'https://www.apple.com/shop/accessories/all';
     const reviewSeed={smartphones:['Clear camera and very smooth everyday performance.','The phone arrived well packed and matched the listing.'],computers:['A clean setup with excellent performance for my work.','The display and build quality are exactly what I wanted.'],audio:['Comfortable for long listening and the sound is detailed.','Calls are clear and the battery lasts through my commute.'],wearables:['The tracking features are simple to use and useful every day.','Looks great on the wrist and pairs quickly with my phone.'],charging:['Compact, reliable and fast enough for all my devices.','The build feels solid and delivery was quick.'],stylus:['Writes naturally and connected without any fuss.','A useful accessory for notes, sketches and study.'],accessories:['A practical upgrade that fits the setup perfectly.','Good finish, fair price and exactly as described.']}[p.category]||['Good quality and helpful support.','The product arrived safely and matched the description.'];
-    return {...p, sourceUrl, remoteImage:`https://loremflickr.com/900/700/${queryByCategory[p.category]}?lock=${120+index}`, specs:[`Category: ${p.category}`, 'Quality checked before dispatch', 'Delivery and setup support available'], reviews:[{name:'Verified Kingsman customer',rating:5,text:reviewSeed[0]},{name:'Local customer',rating:4,text:reviewSeed[1]}]};
+    return {...p, liveImage:liveImages[p.category]||p.image, sourceUrl, remoteImage:`https://loremflickr.com/900/700/${queryByCategory[p.category]}?lock=${120+index}`, specs:[`Category: ${p.category}`, 'Quality checked before dispatch', 'Delivery and setup support available'], reviews:[{name:'Verified Kingsman customer',rating:5,text:reviewSeed[0]},{name:'Local customer',rating:4,text:reviewSeed[1]}]};
   });
 })(window.KINGSMAN_PRODUCTS);
